@@ -1,0 +1,119 @@
+﻿@page
+@model SaleManagementCore.Pages.Orders.CreateModel
+@{
+    ViewData["Title"] = "Tạo Đơn Hàng";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Tạo Đơn Hàng Mới</h3>
+    </div>
+    <div class="card-body">
+        <form method="post" id="orderForm">
+            <div class="form-group mb-4">
+                <label class="fw-bold">1. Chọn Đại Lý Phân Phối</label>
+                <select asp-for="SelectedAgentId" asp-items="Model.AgentList" class="form-select"></select>
+            </div>
+
+            <hr />
+
+            <h5 class="fw-bold text-success">2. Thêm Sản Phẩm Vào Đơn</h5>
+            <div class="row mb-3 align-items-end">
+                <div class="col-md-5">
+                    <label>Mặt hàng</label>
+                    <select id="itemSelect" asp-items="Model.ItemList" class="form-select"></select>
+                </div>
+                <div class="col-md-3">
+                    <label>Số lượng</label>
+                    <input type="number" id="quantityInput" class="form-control" value="1" min="1" />
+                </div>
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-warning w-100 fw-bold" onclick="addToGrid()">
+                        Thêm Vào Danh Sách
+                    </button>
+                </div>
+            </div>
+
+            <table class="table table-bordered table-hover mt-3" id="orderGrid">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Số Lượng</th>
+                        <th style="width: 100px;">Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <input type="hidden" id="OrderDetailsJson" asp-for="OrderDetailsJson" />
+
+            <div class="text-end mt-4">
+                <button type="button" class="btn btn-success btn-lg px-5" onclick="submitOrder()">
+                    LƯU ĐƠN HÀNG
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Mảng rỗng để chứa hàng hóa
+        let orderItems = [];
+
+        function addToGrid() {
+            let itemSelect = document.getElementById("itemSelect");
+            let itemId = itemSelect.value;
+            let itemName = itemSelect.options[itemSelect.selectedIndex].text;
+            let quantity = document.getElementById("quantityInput").value;
+
+            if(quantity <= 0) {
+                alert("Số lượng phải lớn hơn 0!");
+                return;
+            }
+
+            // Kiểm tra xem món này đã có trong lưới chưa, có rồi thì cộng dồn số lượng
+            let existingItem = orderItems.find(i => i.ItemId == itemId);
+            if (existingItem) {
+                existingItem.Quantity = parseInt(existingItem.Quantity) + parseInt(quantity);
+            } else {
+                orderItems.push({ ItemId: parseInt(itemId), ItemName: itemName, Quantity: parseInt(quantity) });
+            }
+            renderGrid();
+        }
+
+        function renderGrid() {
+            let tbody = document.querySelector("#orderGrid tbody");
+            tbody.innerHTML = ""; // Xóa trắng để vẽ lại
+
+            orderItems.forEach((item, index) => {
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${item.ItemName}</td>
+                    <td><span class="badge bg-secondary" style="font-size: 14px;">${item.Quantity}</span></td>
+                    <td><button type="button" class="btn btn-sm btn-danger" onclick="removeItem(${index})">Xóa</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function removeItem(index) {
+            orderItems.splice(index, 1);
+            renderGrid();
+        }
+
+        function submitOrder() {
+            if(orderItems.length === 0) {
+                alert("Bạn chưa thêm sản phẩm nào vào đơn hàng!");
+                return;
+            }
+
+            // Ép mảng JS thành chuỗi JSON nhét vào thẻ Hidden
+            document.getElementById("OrderDetailsJson").value = JSON.stringify(orderItems);
+
+            // Gửi form đi
+            document.getElementById("orderForm").submit();
+        }
+    </script>
+}

@@ -1,0 +1,34 @@
+﻿@page
+@model SaleManagementCore.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Đăng Nhập";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">🔒 Đăng Nhập Hệ Thống</h4>
+            </div>
+            <div class="card-body p-4 bg-light">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger fw-bold">@Model.ErrorMessage</div>
+                }
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tên đăng nhập</label>
+                        <input asp-for="Username" class="form-control" placeholder="Nhập admin..." required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Mật khẩu</label>
+                        <input type="password" asp-for="Password" class="form-control" placeholder="••••••••" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm">
+                        ĐĂNG NHẬP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

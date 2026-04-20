@@ -1,0 +1,60 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<div class="container mt-4">
+    <div class="p-5 mb-4 bg-white rounded-4 border shadow-sm text-center">
+        <h1 class="display-5 fw-bold text-primary mb-3">👋 Chào mừng đến với SaleManager Pro</h1>
+        <p class="fs-5 text-muted col-md-8 mx-auto mb-4">
+            Hệ thống quản lý bán hàng toàn diện và hiện đại. Nhấp vào nút bên dưới để lên đơn hàng ngay, hoặc chọn các tính năng quản lý ở các thẻ bên dưới.
+        </p>
+        <a asp-page="/Orders/Create" class="btn btn-success btn-lg fw-bold px-5 py-3 rounded-pill shadow" style="transition: transform 0.2s;">
+            + TẠO ĐƠN HÀNG MỚI NGAY
+        </a>
+    </div>
+
+    <div class="row text-center mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 bg-dark text-white rounded-4" style="transition: transform 0.3s;">
+                <div class="card-body p-4">
+                    <div class="display-4 mb-3">📦</div>
+                    <h3 class="fw-bold">Kho Hàng</h3>
+                    <p class="card-text text-light opacity-75 mb-4">Quản lý danh mục sản phẩm, cập nhật tên và kích cỡ mặt hàng.</p>
+                    <a asp-page="/ItemPages/Index" class="btn btn-outline-light w-100 fw-bold rounded-pill">Quản Lý Sản Phẩm</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border border-primary rounded-4" style="transition: transform 0.3s;">
+                <div class="card-body p-4">
+                    <div class="display-4 mb-3">🏢</div>
+                    <h3 class="fw-bold text-primary">Đại Lý</h3>
+                    <p class="card-text text-muted mb-4">Quản lý danh sách đối tác phân phối, thông tin và địa chỉ liên hệ.</p>
+                    <a asp-page="/AgentPages/Index" class="btn btn-outline-primary w-100 fw-bold rounded-pill">Quản Lý Đại Lý</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 bg-info text-white rounded-4" style="transition: transform 0.3s;">
+                <div class="card-body p-4">
+                    <div class="display-4 mb-3">📊</div>
+                    <h3 class="fw-bold">Báo Cáo</h3>
+                    <p class="card-text text-light opacity-75 mb-4">Thống kê đơn hàng, lọc dữ liệu chi tiết theo đại lý hoặc mặt hàng.</p>
+                    <a asp-page="/Filter/Index" class="btn btn-light text-info w-100 fw-bold rounded-pill shadow-sm">Xem Báo Cáo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng hover nhè nhẹ cho các thẻ (Cards) */
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>

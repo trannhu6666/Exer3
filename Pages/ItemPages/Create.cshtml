@@ -1,39 +1,42 @@
 @page
 @model SaleManagementCore.Pages.ItemPages.CreateModel
-
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm Mới Sản Phẩm";
 }
 
-<h1>Create</h1>
+<div class="card shadow border-0 mt-4 rounded-4 col-md-8 mx-auto">
+    <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0 fw-bold">➕ Thêm Mới Sản Phẩm</h4>
+    </div>
 
-<h4>Item</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
+    <div class="card-body p-4 bg-light">
         <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Item.ItemName" class="control-label"></label>
-                <input asp-for="Item.ItemName" class="form-control" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Item.ItemName" class="control-label fw-bold text-secondary mb-1">Tên Sản Phẩm <span class="text-danger">*</span></label>
+                <input asp-for="Item.ItemName" class="form-control shadow-sm border-primary" placeholder="Nhập tên sản phẩm..." />
                 <span asp-validation-for="Item.ItemName" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Item.Size" class="control-label"></label>
-                <input asp-for="Item.Size" class="form-control" />
+
+            <div class="form-group mb-4">
+                <label asp-for="Item.Size" class="control-label fw-bold text-secondary mb-1">Kích Thước (Size)</label>
+                <input asp-for="Item.Size" class="form-control shadow-sm" placeholder="Ví dụ: L, XL, 42, Nhỏ..." />
                 <span asp-validation-for="Item.Size" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+
+            <hr class="my-4 opacity-25" />
+
+            <div class="d-flex justify-content-between">
+                <a asp-page="./Index" class="btn btn-secondary fw-bold px-4 shadow-sm">Quay Lại</a>
+                <button type="submit" class="btn btn-primary fw-bold px-5 shadow-sm">LƯU SẢN PHẨM</button>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-page="./Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

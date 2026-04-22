@@ -1,48 +1,40 @@
 @page
 @model SaleManagementCore.Pages.ItemPages.IndexModel
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản Lý Sản Phẩm";
 }
 
-<h1>Index</h1>
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="fw-bold text-primary">📦 Quản Lý Sản Phẩm</h2>
+    <a asp-page="Create" class="btn btn-primary fw-bold shadow-sm">➕ Thêm Sản Phẩm Mới</a>
+</div>
 
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Item[0].ItemName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Item[0].Size)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Item[0].OrderDetails)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model.Item) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.ItemName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Size)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.OrderDetails)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.ItemId">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.ItemId">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.ItemId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Tên Sản Phẩm</th>
+                    <th class="text-center">Kích Thước (Size)</th>
+                    <th class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Item)
+                {
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold text-primary">@item.ItemName</td>
+                        <td class="text-center">
+                            <span class="badge border border-secondary text-dark px-3 py-2">@(string.IsNullOrEmpty(item.Size) ? "N/A" : item.Size)</span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-page="./Edit" asp-route-id="@item.ItemId" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <a asp-page="./Details" asp-route-id="@item.ItemId" class="btn btn-sm btn-info text-white">Xem</a>
+                            <a asp-page="./Delete" asp-route-id="@item.ItemId" class="btn btn-sm btn-danger">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

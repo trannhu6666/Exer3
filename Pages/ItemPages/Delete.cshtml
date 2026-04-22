@@ -1,33 +1,31 @@
 @page
 @model SaleManagementCore.Pages.ItemPages.DeleteModel
-
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa Sản Phẩm";
 }
 
-<h1>Delete</h1>
+<div class="card shadow border-0 mt-4 rounded-4 col-md-8 mx-auto border-danger">
+    <div class="card-header bg-danger text-white py-3 text-center">
+        <h4 class="mb-0 fw-bold">⚠️ CẢNH BÁO XÓA</h4>
+    </div>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>SaleManagementCore.Models.Item</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Item.ItemName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Item.ItemName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Item.Size)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Item.Size)
-        </dd>
-    </dl>
-    <form method="post">
-        <input type="hidden" asp-for="Item.ItemId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-page="./Index">Back to List</a>
-    </form>
+    <div class="card-body p-4 bg-light text-center">
+        <h5 class="text-danger mb-4">Bạn có chắc chắn muốn xóa sản phẩm này? Các đơn hàng liên quan có thể bị ảnh hưởng!</h5>
+
+        <dl class="row mb-4 bg-white p-4 rounded shadow-sm border text-start">
+            <dt class="col-sm-3 text-muted">Tên Sản Phẩm:</dt>
+            <dd class="col-sm-9 fw-bold text-dark">@Model.Item.ItemName</dd>
+
+            <dt class="col-sm-3 text-muted mt-2">Kích Thước:</dt>
+            <dd class="col-sm-9 fw-bold text-dark mt-2">@Model.Item.Size</dd>
+        </dl>
+
+        <form method="post">
+            <input type="hidden" asp-for="Item.ItemId" />
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-page="./Index" class="btn btn-secondary fw-bold px-4 shadow-sm">Hủy Bỏ</a>
+                <button type="submit" class="btn btn-danger fw-bold px-5 shadow-sm">XÁC NHẬN XÓA</button>
+            </div>
+        </form>
+    </div>
 </div>

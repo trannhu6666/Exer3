@@ -16,8 +16,9 @@ namespace SaleManagementCore.Pages.Account
             _context = context;
         }
 
+        // 1. Đổi Username thành Email
         [BindProperty]
-        public string Username { get; set; } = default!;
+        public string Email { get; set; } = default!;
 
         [BindProperty]
         public string Password { get; set; } = default!;
@@ -32,20 +33,31 @@ namespace SaleManagementCore.Pages.Account
 
         public async Task<IActionResult> OnPostAsync()
         {
-            // Truy vấn kiểm tra User trong Database
-            // LƯU Ý: Nếu tên cột của bạn khác (ví dụ UserName, PassWord) thì sửa lại cho đúng nhé
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserName == Username && u.Password == Password);
+            // Cắt sạch khoảng trắng dư thừa lỡ gõ nhầm
+            var inputEmail = Email?.Trim() ?? "";
+            var inputPass = Password?.Trim() ?? "";
 
-            if (user == null)
+            if (string.IsNullOrEmpty(inputEmail) || string.IsNullOrEmpty(inputPass))
             {
-                ErrorMessage = "Tên đăng nhập hoặc mật khẩu không đúng!";
+                ErrorMessage = "Vui lòng nhập đầy đủ Email và Mật khẩu!";
                 return Page();
             }
 
-            // Tạo thẻ chứng minh nhân dân (Claims) cho User
+            // 2. Truy vấn bằng Email (Nhớ kiểm tra tên cột trong DB của bạn có đúng là 'Email' không nhé)
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email.Trim() == inputEmail && u.Password.Trim() == inputPass);
+
+            if (user == null)
+            {
+                ErrorMessage = "Email hoặc mật khẩu không đúng!";
+                return Page();
+            }
+
+            // 3. Tạo thẻ chứng minh nhân dân (Gắn Tên hoặc Email lên thanh Menu)
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, user.UserName)
+                // Bạn có thể để u.Email hoặc u.FullName nếu DB bạn có cột Tên
+                new Claim(ClaimTypes.Name, user.Email.Trim())
             };
 
             var identity = new ClaimsIdentity(claims, "MyCookieAuth");

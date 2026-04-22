@@ -1,48 +1,42 @@
 @page
 @model SaleManagementCore.Pages.AgentPages.IndexModel
-
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản Lý Đại Lý";
 }
 
-<h1>Index</h1>
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="fw-bold text-success">🏢 Quản Lý Đại Lý</h2>
+    <a asp-page="Create" class="btn btn-success fw-bold shadow-sm">➕ Thêm Đại Lý Mới</a>
+</div>
 
-<p>
-    <a asp-page="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Agent[0].AgentName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Agent[0].Address)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Agent[0].Orders)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model.Agent) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.AgentName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Address)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Orders)
-            </td>
-            <td>
-                <a asp-page="./Edit" asp-route-id="@item.AgentId">Edit</a> |
-                <a asp-page="./Details" asp-route-id="@item.AgentId">Details</a> |
-                <a asp-page="./Delete" asp-route-id="@item.AgentId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Tên Đại Lý</th>
+                    <th>Địa Chỉ</th>
+                    <th class="text-center">Số lượng đơn</th>
+                    <th class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Agent)
+                {
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold text-primary">@item.AgentName</td>
+                        <td>@item.Address</td>
+                        <td class="text-center">
+                            <span class="badge bg-success px-3 py-2 shadow-sm">@(item.Orders?.Count ?? 0) Đơn hàng</span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-page="./Edit" asp-route-id="@item.AgentId" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <a asp-page="./Details" asp-route-id="@item.AgentId" class="btn btn-sm btn-info text-white">Xem</a>
+                            <a asp-page="./Delete" asp-route-id="@item.AgentId" class="btn btn-sm btn-danger">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

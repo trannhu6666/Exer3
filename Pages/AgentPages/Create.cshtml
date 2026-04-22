@@ -1,44 +1,42 @@
 @page
 @model SaleManagementCore.Pages.AgentPages.CreateModel
-
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm Mới Đại Lý";
 }
 
-<h1>Create</h1>
+<div class="card shadow border-0 mt-4 rounded-4 col-md-8 mx-auto">
+    <div class="card-header bg-success text-white py-3">
+        <h4 class="mb-0 fw-bold">➕ Thêm Mới Đại Lý</h4>
+    </div>
 
-<h4>Agent</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
+    <div class="card-body p-4 bg-light">
         <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Agent.AgentName" class="control-label"></label>
-                <input asp-for="Agent.AgentName" class="form-control" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-group mb-4">
+                <label asp-for="Agent.AgentName" class="control-label fw-bold text-secondary mb-1">Tên Đại Lý <span class="text-danger">*</span></label>
+                <input asp-for="Agent.AgentName" class="form-control shadow-sm border-success" placeholder="Nhập tên đại lý..." />
                 <span asp-validation-for="Agent.AgentName" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Agent.Address" class="control-label"></label>
-                <input asp-for="Agent.Address" class="form-control" />
+
+            <div class="form-group mb-4">
+                <label asp-for="Agent.Address" class="control-label fw-bold text-secondary mb-1">Địa Chỉ</label>
+                <input asp-for="Agent.Address" class="form-control shadow-sm" placeholder="Nhập địa chỉ..." />
                 <span asp-validation-for="Agent.Address" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Agent.Orders" class="control-label"></label>
-                <input asp-for="Agent.Orders" class="form-control" />
-                <span asp-validation-for="Agent.Orders" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+
+            <hr class="my-4 opacity-25" />
+
+            <div class="d-flex justify-content-between">
+                <a asp-page="./Index" class="btn btn-secondary fw-bold px-4 shadow-sm">Quay Lại</a>
+                <button type="submit" class="btn btn-success fw-bold px-5 shadow-sm">LƯU THÔNG TIN</button>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-page="./Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

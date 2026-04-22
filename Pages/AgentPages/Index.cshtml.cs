@@ -18,6 +18,10 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        Agent = await _context.Agents.ToListAsync();
+        // Mặc định nó chỉ là: Agent = await _context.Agents.ToListAsync();
+        // Bạn sửa lại thành:
+        Agent = await _context.Agents
+            .Include(a => a.Orders) // Ép hệ thống phải lấy kèm danh sách đơn hàng
+            .ToListAsync();
     }
 }

@@ -14,8 +14,6 @@
             <dt class="col-sm-3 text-muted fs-5">🏢 Tên Đại Lý</dt>
             <dd class="col-sm-9 fw-bold text-primary fs-5">@Model.Agent.AgentName</dd>
 
-            <hr class="my-3 opacity-25" />
-
             <dt class="col-sm-3 text-muted fs-5">📍 Địa Chỉ</dt>
             <dd class="col-sm-9 fw-bold fs-5">@(string.IsNullOrEmpty(Model.Agent.Address) ? "Chưa cập nhật" : Model.Agent.Address)</dd>
         </dl>

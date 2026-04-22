@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../SaleManagement/SaleManagement.csproj" Id="206d4383-203b-40ef-8ed8-eb2a63a9973d" />
   <Project Path="SaleManagementCore.csproj" />
 </Solution>

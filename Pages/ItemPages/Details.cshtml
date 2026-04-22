@@ -14,8 +14,6 @@
             <dt class="col-sm-3 text-muted fs-5">📦 Tên SP:</dt>
             <dd class="col-sm-9 fw-bold text-primary fs-5">@Model.Item.ItemName</dd>
 
-            <hr class="my-3 opacity-25" />
-
             <dt class="col-sm-3 text-muted fs-5">📏 Kích Thước:</dt>
             <dd class="col-sm-9 fw-bold fs-5">@(string.IsNullOrEmpty(Model.Item.Size) ? "Chưa cập nhật" : Model.Item.Size)</dd>
         </dl>

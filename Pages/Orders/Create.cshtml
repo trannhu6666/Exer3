@@ -4,116 +4,96 @@
     ViewData["Title"] = "Tạo Đơn Hàng";
 }
 
-<div class="card shadow-sm mt-4">
-    <div class="card-header bg-primary text-white">
-        <h3 class="mb-0">Tạo Đơn Hàng Mới</h3>
+<h2>Lập Đơn Hàng Mới</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card p-3 shadow-sm bg-light mb-3">
+            <h5 class="text-primary">Thêm sản phẩm vào đơn</h5>
+            <div class="mb-2">
+                <label class="fw-bold">Chọn Mặt hàng</label>
+                <select id="selectItem" asp-items="Model.ItemList" class="form-select"></select>
+            </div>
+            <div class="mb-2">
+                <label class="fw-bold">Số lượng</label>
+                <input type="number" id="inputQty" class="form-control" value="1" min="1" />
+            </div>
+            <div class="mb-3">
+                <label class="fw-bold">Đơn giá (VNĐ)</label>
+                <input type="number" id="inputPrice" class="form-control" value="0" min="0" />
+            </div>
+            <button type="button" class="btn btn-info text-white" onclick="addToCart()">Thêm vào giỏ</button>
+        </div>
     </div>
-    <div class="card-body">
-        <form method="post" id="orderForm">
-            <div class="form-group mb-4">
-                <label class="fw-bold">1. Chọn Đại Lý Phân Phối</label>
-                <select asp-for="SelectedAgentId" asp-items="Model.AgentList" class="form-select"></select>
+
+    <div class="col-md-7">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger fw-bold"></div>
+
+            <div class="mb-3">
+                <label class="fw-bold fs-5">Chọn Đại lý mua hàng:</label>
+                <select asp-for="SelectedAgentId" asp-items="Model.AgentList" class="form-select form-select-lg"></select>
             </div>
 
-            <hr />
-
-            <h5 class="fw-bold text-success">2. Thêm Sản Phẩm Vào Đơn</h5>
-            <div class="row mb-3 align-items-end">
-                <div class="col-md-5">
-                    <label>Mặt hàng</label>
-                    <select id="itemSelect" asp-items="Model.ItemList" class="form-select"></select>
-                </div>
-                <div class="col-md-3">
-                    <label>Số lượng</label>
-                    <input type="number" id="quantityInput" class="form-control" value="1" min="1" />
-                </div>
-                <div class="col-md-4">
-                    <button type="button" class="btn btn-warning w-100 fw-bold" onclick="addToGrid()">
-                        Thêm Vào Danh Sách
-                    </button>
-                </div>
-            </div>
-
-            <table class="table table-bordered table-hover mt-3" id="orderGrid">
-                <thead class="table-light">
-                    <tr>
-                        <th>Tên Sản Phẩm</th>
-                        <th>Số Lượng</th>
-                        <th style="width: 100px;">Hành Động</th>
-                    </tr>
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr><th>Tên SP</th><th>Số Lượng</th><th>Đơn Giá</th><th>Thành Tiền</th><th>Xóa</th></tr>
                 </thead>
-                <tbody>
+                <tbody id="cartBody">
                 </tbody>
             </table>
 
-            <input type="hidden" id="OrderDetailsJson" asp-for="OrderDetailsJson" />
+            <input type="hidden" id="OrderDetailsJson" name="OrderDetailsJson" value="[]" />
 
-            <div class="text-end mt-4">
-                <button type="button" class="btn btn-success btn-lg px-5" onclick="submitOrder()">
-                    LƯU ĐƠN HÀNG
-                </button>
-            </div>
+            <button type="submit" class="btn btn-success btn-lg w-100">💾 LƯU ĐƠN HÀNG</button>
         </form>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // Mảng rỗng để chứa hàng hóa
-        let orderItems = [];
+        let cart = [];
 
-        function addToGrid() {
-            let itemSelect = document.getElementById("itemSelect");
-            let itemId = itemSelect.value;
-            let itemName = itemSelect.options[itemSelect.selectedIndex].text;
-            let quantity = document.getElementById("quantityInput").value;
+        function addToCart() {
+            // Lấy thông tin từ form
+            let itemDropdown = document.getElementById("selectItem");
+            let itemId = parseInt(itemDropdown.value);
+            let itemName = itemDropdown.options[itemDropdown.selectedIndex].text;
+            let qty = parseInt(document.getElementById("inputQty").value);
+            let price = parseFloat(document.getElementById("inputPrice").value);
 
-            if(quantity <= 0) {
-                alert("Số lượng phải lớn hơn 0!");
+            if(qty <= 0 || price < 0) {
+                alert("Số lượng và Đơn giá phải hợp lệ!");
                 return;
             }
 
-            // Kiểm tra xem món này đã có trong lưới chưa, có rồi thì cộng dồn số lượng
-            let existingItem = orderItems.find(i => i.ItemId == itemId);
-            if (existingItem) {
-                existingItem.Quantity = parseInt(existingItem.Quantity) + parseInt(quantity);
-            } else {
-                orderItems.push({ ItemId: parseInt(itemId), ItemName: itemName, Quantity: parseInt(quantity) });
-            }
-            renderGrid();
+            // Thêm vào mảng JS
+            cart.push({ ItemId: itemId, ItemName: itemName, Quantity: qty, UnitAmount: price });
+            renderCart();
         }
 
-        function renderGrid() {
-            let tbody = document.querySelector("#orderGrid tbody");
-            tbody.innerHTML = ""; // Xóa trắng để vẽ lại
+        function remove(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
 
-            orderItems.forEach((item, index) => {
-                let tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${item.ItemName}</td>
-                    <td><span class="badge bg-secondary" style="font-size: 14px;">${item.Quantity}</span></td>
-                    <td><button type="button" class="btn btn-sm btn-danger" onclick="removeItem(${index})">Xóa</button></td>
-                `;
-                tbody.appendChild(tr);
+        function renderCart() {
+            let html = "";
+            cart.forEach((c, index) => {
+                let total = c.Quantity * c.UnitAmount;
+                html += `<tr>
+                            <td>${c.ItemName}</td>
+                            <td>${c.Quantity}</td>
+                            <td>${c.UnitAmount.toLocaleString()} đ</td>
+                            <td class="text-danger fw-bold">${total.toLocaleString()} đ</td>
+                            <td><button type="button" class="btn btn-sm btn-danger" onclick="remove(${index})">X</button></td>
+                         </tr>`;
             });
-        }
+            document.getElementById("cartBody").innerHTML = html;
 
-        function removeItem(index) {
-            orderItems.splice(index, 1);
-            renderGrid();
-        }
-
-        function submitOrder() {
-            if(orderItems.length === 0) {
-                alert("Bạn chưa thêm sản phẩm nào vào đơn hàng!");
-                return;
-            }
-
-            // Ép mảng JS thành chuỗi JSON nhét vào thẻ Hidden
-            document.getElementById("OrderDetailsJson").value = JSON.stringify(orderItems);
-
-            // Gửi form đi
-            document.getElementById("orderForm").submit();
+            // Cập nhật lại chuỗi JSON cho C# đọc
+            document.getElementById("OrderDetailsJson").value = JSON.stringify(cart);
         }
     </script>
 }

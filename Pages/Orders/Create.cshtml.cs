@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using SaleManagementCore.Models; 
+using SaleManagementCore.Models;
 using System.Text.Json;
 
 namespace SaleManagementCore.Pages.Orders
@@ -15,22 +15,17 @@ namespace SaleManagementCore.Pages.Orders
             _context = context;
         }
 
-        // Dùng để đổ dữ liệu ra Dropdown list
         public SelectList AgentList { get; set; } = default!;
         public SelectList ItemList { get; set; } = default!;
 
-
-        // Nhận ID Đại lý được chọn
         [BindProperty]
         public int SelectedAgentId { get; set; }
 
-        // Nhận chuỗi JSON chứa danh sách sản phẩm từ JavaScript truyền lên
         [BindProperty]
         public string OrderDetailsJson { get; set; } = default!;
 
         public void OnGet()
         {
-            // Load dữ liệu lên Dropdown khi mở trang
             AgentList = new SelectList(_context.Agents, "AgentId", "AgentName");
             ItemList = new SelectList(_context.Items, "ItemId", "ItemName");
         }
@@ -44,7 +39,7 @@ namespace SaleManagementCore.Pages.Orders
                 return Page();
             }
 
-            // 1. Lưu thông tin chung vào bảng Order trước để lấy cái Mã Đơn Hàng (OrderId)
+            // 1. Tạo Đơn hàng mới
             var newOrder = new Order
             {
                 AgentId = SelectedAgentId,
@@ -53,10 +48,9 @@ namespace SaleManagementCore.Pages.Orders
             _context.Orders.Add(newOrder);
             _context.SaveChanges();
 
-            // 2. Dịch chuỗi JSON thành mảng các Sản phẩm
+            // 2. Dịch chuỗi JSON có chứa Giá Tiền từ giao diện gửi lên
             var details = JsonSerializer.Deserialize<List<OrderDetailDto>>(OrderDetailsJson);
 
-            // 3. Vòng lặp lưu từng món vào bảng OrderDetail
             if (details != null)
             {
                 foreach (var d in details)
@@ -66,22 +60,23 @@ namespace SaleManagementCore.Pages.Orders
                         OrderId = newOrder.OrderId,
                         ItemId = d.ItemId,
                         Quantity = d.Quantity,
-                        UnitAmount = 0 // Chỗ này tùy yêu cầu, có thể để 0 hoặc móc giá từ Item ra
+                        UnitAmount = d.UnitAmount // Lấy giá tiền người dùng nhập lưu vào DB
                     };
                     _context.OrderDetails.Add(detail);
                 }
                 _context.SaveChanges();
             }
 
-            // Lưu xong thì đá về trang Danh sách Sản phẩm (hoặc có thể đá về trang In Báo Cáo sau)
-            return RedirectToPage("/ItemPages/Index");
+            // Lưu xong thì chuyển thẳng sang trang IN BÁO CÁO của đơn hàng này luôn
+            return RedirectToPage("/Orders/Print", new { id = newOrder.OrderId });
         }
     }
 
-    // Một class nhỏ để "hứng" dữ liệu từ JavaScript gửi lên
+    // Class hứng dữ liệu (Đã thêm UnitAmount)
     public class OrderDetailDto
     {
         public int ItemId { get; set; }
         public int Quantity { get; set; }
+        public decimal UnitAmount { get; set; } // Thêm cột Giá Tiền
     }
 }
